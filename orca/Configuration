@@ -9,6 +9,7 @@ SKIPPACKAGE = 1
 ABOUT = 
 URL = https://www.faccts.de/orca/
 PACKAGEVERSION = 6.1.1
+# 7.0.0 out by dec 2026
 DOWNLOADURL = https://github.com/orca/orca/archive/refs/tags/${PACKAGEVERSION}.tar.gz
 GITREPO = git@github.com:orca/orca.git
 
