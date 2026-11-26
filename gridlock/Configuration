@@ -1,0 +1,15 @@
+################################################################
+####
+#### MrPackMod configuration for GridLock parallel debugger
+####
+################################################################
+
+PACKAGE = gridlock
+ABOUT = GridLock is an experimental, high-performance MPI graphical debugger frontend for x86_64 Linux.
+URL = https://github.com/bnorthern42/GridLock.git
+PACKAGEVERSION = 0.9.0
+DOWNLOADURL = https://github.com/bnorthern42/GridLock/archive/refs/tags/v${PACKAGEVERSION}.tar.gz
+MODE = seq
+
+BUILDSYSTEM = meson
+MODULES = qt6
