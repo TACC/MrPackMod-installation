@@ -30,6 +30,9 @@ PREMAKE = cp Make.inc.${COMPILER}.${MODE} ${SRCDIR}/Makefile.inc
 MAKETARGETS = allshared
 POSTMAKE = cd examples && make clean && cd .. && mkdir -p ${PREFIXDIR} && cp -r doc examples include lib ${PREFIXDIR}
 
+CPTOINSTALLDIR = Makefile.inc
+CPTOINSTALLDIR += examples
+
 exit
 	     && export DESTDIR="$${prefixdir}" && export PREFIX="" \
 	         && make -j ${JCOUNT} allshared \
@@ -41,5 +44,3 @@ exit
 	    ) 2>&1 | tee $$installlog \
 	 && make --no-print-directory varsmodule
 
-CPTOINSTALLDIR = Makefile.inc
-CPTOINSTALLDIR += examples

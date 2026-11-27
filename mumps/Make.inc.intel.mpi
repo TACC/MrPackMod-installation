@@ -101,4 +101,5 @@ OPTC    = -O2 -qopenmp
  
 INCS = $(INCSEQ)
 LIBS = $(LIBSEQ)
-LIBSEQNEEDED = libseqneeded
+LIBSEQNEEDED =
+# libseqneeded
