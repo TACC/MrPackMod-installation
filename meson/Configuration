@@ -16,7 +16,7 @@ MODE = core
 BUILDSYSTEM = pip
 MODULES = 
 
-PKGCONFIGLIB = pkgconfig
+# ??? PKGCONFIGLIB = pkgconfig
 CMAKEPREFIXPATHSET = 1
 NOINC = 1
 NOLIB = 1

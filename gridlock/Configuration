@@ -11,7 +11,7 @@ PACKAGEVERSION = 0.9.0
 DOWNLOADURL = https://github.com/bnorthern42/GridLock/archive/refs/tags/v${PACKAGEVERSION}.tar.gz
 MODE = seq
 
-COMPILER==intel abort https://github.com/bnorthern42/GridLock/issues/36
+# COMPILER==intel abort https://github.com/bnorthern42/GridLock/issues/36
 
 BUILDSYSTEM = meson
 MODULES = qt6
