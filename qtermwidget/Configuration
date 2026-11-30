@@ -1,0 +1,10 @@
+PACKAGE = qtermwidget
+ABOUT = The terminal widget for QTerminal
+DOCURL = lxqt.github.io
+GITREPO = https://github.com/lxqt/qtermwidget.git
+PACKAGEVERSION = 2.5.0
+DOWNLOADURL = https://github.com/lxqt/qtermwidget/archive/refs/tags/${PACKAGEVERSION}.tar.gz
+
+MODE = seq
+MODULES = qt6
+BUILDSYSTEM = cmake
