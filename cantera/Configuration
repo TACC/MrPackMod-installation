@@ -102,16 +102,3 @@ return
 ##           googletest='none' \
 ##           blas_lapack_libs=mkl_rt blas_lapack_dir=${BLASLAPACK_ROOT}/lib/intel64
 
-## cd $${srcdir} \
-##  && scons install
-
-## # Blas / Lapack
-## ifeq "${TACC_SYSTEM}" "vista"
-##   BLASLIB=${TACC_NVPL_LIB}/libnvpl_blas_lp64_seq.so 
-##   LAPACKLIB=${TACC_NVPL_LIB}/libnvpl_lapack_lp64_seq.so
-## else
-##   # mkl_intel_lp64;mkl_sequential;mkl_core;iomp5;pthread"
-##   BLASLIB=${TACC_MKL_LIB}/libmkl_sequential.so ${TACC_MKL_LIB}/libmkl_core.so 
-##   LAPACKLIB=${TACC_MKL_LIB}/libmkl_intel_lp64.so ${TACC_MKL_LIB}/libmkl_sequential.so 
-## endif
-

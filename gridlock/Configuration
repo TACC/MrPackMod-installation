@@ -14,4 +14,4 @@ MODE = seq
 # COMPILER==intel abort https://github.com/bnorthern42/GridLock/issues/36
 
 BUILDSYSTEM = meson
-MODULES = qt6
+MODULES = qt6 qtermwidget

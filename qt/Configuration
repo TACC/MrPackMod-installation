@@ -1,0 +1,12 @@
+PACKAGE = qt
+ABOUT = Qt super module
+PACKAGEVERSION = 6.12.1
+DOWNLOADURL = https://github.com/qt/qt5/archive/refs/tags/v${PACKAGEVERSION}.tar.gz
+GITREPO = https://github.com/qt/qt5.git
+SUBMODULE = 1
+
+MODE = seq
+BUILDSYSTEM = cmake
+
+PKGCONFIGLIB = 1
+PREFIXPATHSET = 1
