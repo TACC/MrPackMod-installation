@@ -9,8 +9,8 @@ ABOUT = Parallel solvers for sparse linear systems featuring multigrid methods.
 CATEGORY = library, mathematics
 URL = https://github.com/hypre-space/hypre
 DOCURL = https://hypre.readthedocs.io/en/latest/ch-misc.html#cmake-instructions
-PACKAGEVERSION = 3.2.0
-# 3.2.1
+PACKAGEVERSION = 3.2.1
+DOWNLOADURL = https://github.com/hypre-space/hypre/archive/refs/tags/v${PACKAGEVERSION}.tar.gz
 
 MODE = mpi
 MODULES = 
@@ -24,5 +24,3 @@ MODULENOTES = 64-bit version
 CMAKESUBDIR = src
 PREFIXPATHSET = 1
 CPTOINSTALLDIR = src/examples
-
-DOWNLOADURL = https://github.com/hypre-space/hypre/archive/refs/tags/v${PACKAGEVERSION}.tar.gz

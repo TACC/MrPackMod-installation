@@ -13,9 +13,10 @@ PACKAGEVERSION = 4.10
 DOWNLOADURL = https://github.com/mfem/mfem/archive/refs/tags/v${PACKAGEVERSION}.tar.gz
 GITREPO = git@github.com:mfem/mfem.git
 
-HYPREVERSION = 2.31.0
+HYPREVERSION = 3.2.1
+# 2.31.0
 HYPRELOAD = ${HYPREVERSION}
-PETSCVERSION = 3.23
+PETSCVERSION = 3.25
 PETSCLOAD = ${PETSCVERSION}
 
 MODE = mpi
@@ -33,6 +34,7 @@ WIDTH = 32
 ## https://github.com/mfem/mfem/issues/4844
 INSTALLVARIANT=i32
 MODULEVERSIONEXTRA=i32
+MODULENOTES = 32-bit version
 
 include Configuration.dependencies
 
