@@ -12,6 +12,7 @@ ABOUT = The Adaptable Input/Output System version 2
 CATEGORY = library, I/O
 URL = https://github.com/ornladios/ADIOS2
 PACKAGEVERSION = 2.12.1
+note 2.13.0 out
 DOWNLOADURL = https://github.com/ornladios/ADIOS2/archive/refs/tags/v${PACKAGEVERSION}.tar.gz
 BOOTSTRAP = sed -i -e /iomanip/a\"\#include <cstdint>\" thirdparty/yaml-cpp/yaml-cpp/src/emitterutils.cpp
 GITREPO = git@github.com:ornladios/ADIOS2.git

@@ -12,7 +12,7 @@ CODEURL = https://github.com/cburstedde/p4est
 MODE = mpi
 
 PACKAGEVERSION = 2.8.7
-# 2.8.8
+note 2.8.8 out
 DOWNLOADURL = https://github.com/cburstedde/p4est/releases/download/v${PACKAGEVERSION}/p4est-${PACKAGEVERSION}.tar.gz
 
 GITREPO = https://github.com/cburstedde/p4est.git

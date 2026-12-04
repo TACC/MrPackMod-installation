@@ -12,7 +12,7 @@ PACKAGE = wannier90
 ABOUT = Maximally-localised Wannier functions
 URL = https://github.com/wannier-developers/wannier90
 PACKAGEVERSION = 4.0.1
-# 4.0.4
+note 4.0.4 out
 MODE = mpi
 MODULES = blaslapack
 
