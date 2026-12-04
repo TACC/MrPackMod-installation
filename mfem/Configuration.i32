@@ -1,0 +1,58 @@
+################################################################
+####
+#### Makefile for Mfem installation
+####
+################################################################
+
+PACKAGE = mfem
+ABOUT = Lightweight, general, scalable C++ library for finite element methods
+URL = https://github.com/mfem/mfem
+CATEGORY = library, mathematics, finite elements
+PACKAGEVERSION = 4.10
+## 4.5.2 has breaking changes for CHyPS.
+DOWNLOADURL = https://github.com/mfem/mfem/archive/refs/tags/v${PACKAGEVERSION}.tar.gz
+GITREPO = git@github.com:mfem/mfem.git
+
+HYPREVERSION = 2.31.0
+HYPRELOAD = ${HYPREVERSION}
+PETSCVERSION = 3.23
+PETSCLOAD = ${PETSCVERSION}
+
+MODE = mpi
+
+BUILDSYSTEM = cmake
+
+MODULES = blaslapack adios2 hypre/${HYPRELOAD} metis petsc/${PETSCLOAD}
+
+##
+## petsc problem:
+## https://github.com/mfem/mfem/issues/4526
+##
+
+WIDTH = 32
+## https://github.com/mfem/mfem/issues/4844
+INSTALLVARIANT=i32
+MODULEVERSIONEXTRA=i32
+
+include Configuration.dependencies
+
+nopetsc = \
+    -D PETSC_LIBRARIES=${PETSC_DIR}/lib \
+    -D PETSC_INCLUDES=${PETSC_DIR}/include \
+    -D PETSC_EXECUTABLE_RUNS=${PETSC_DIR}/bin \
+    -D DOXYGEN_EXECUTABLE=${TACC_DOXYGEN_BIN}/doxygen \
+    -D foo=bar
+
+return
+## https://github.com/mfem/mfem/issues/4527
+CUDAFLAGS = -allow-unsupported-compiler -Xcompiler -std=gnu++14
+gpu :
+	@export CUDAFLAGS="${CUDAFLAGS}" \
+	 && export NVCC_APPEND_FLAGS="${CUDAFLAGS}" \
+	 && make --no-print-directory configure build public \
+	    WIDTH=64 \
+	    MODULES="${BASICMODULES} cuda" \
+	    USEGPU=YES \
+	    NVCCFLAGS="-D CMAKE_CUDA_FLAGS='${CUDAFLAGS}' " \
+	    INSTALLVARIANT=cuda MODULEVERSIONEXTRA=cuda
+

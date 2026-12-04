@@ -1,0 +1,34 @@
+################################################################
+####
+#### Makefile for Mfem installation
+####
+################################################################
+
+PACKAGE = mfem
+ABOUT = Lightweight, general, scalable C++ library for finite element methods
+CATEGORY = library, mathematics, finite elements
+URL = https://github.com/mfem/mfem
+PACKAGEVERSION = 4.10
+## 4.5.2 has breaking changes for CHyPS.
+DOWNLOADURL = https://github.com/mfem/mfem/archive/refs/tags/v${PACKAGEVERSION}.tar.gz
+GITREPO = git@github.com:mfem/mfem.git
+
+HYPREVERSION = 2.31.0
+HYPRELOAD = ${HYPREVERSION}
+PETSCVERSION = 3.23
+PETSCLOAD = ${PETSCVERSION}
+
+MODE = mpi
+
+BUILDSYSTEM = cmake
+
+MODULES = blaslapack adios2 hypre/${HYPRELOAD} metis petsc/${PETSCLOAD}
+
+WIDTH = 64
+INSTALLVARIANT=i64
+MODULEVERSIONEXTRA=i64
+HYPRELOAD=${HYPREVERSION}-i64
+PETSCLOAD=${PETSCVERSION}-i64
+
+include Configuration.dependencies
+
