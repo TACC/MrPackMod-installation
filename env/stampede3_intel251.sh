@@ -13,9 +13,10 @@ module unload intel oneapi gcc impi mvapich2 python3 python2 2>/dev/null
 ## 25 is on scratch
 module -T use /scratch/projects/compilers/modulefiles
 
-export VICTOR_WORK=/work2/00434/eijkhout/stampede3
-export MODULEROOT=${VICTOR_WORK}/modulefiles
-export VICTOR_MODULEPATH_ROOT=${VICTOR_WORK}/modulefiles
+export VICTOR_WORK=/scratch/00434/eijkhout
+## /work2/00434/eijkhout/stampede3
+export MODULEROOT=${VICTOR_WORK}/modulefiles/${TACC_SYSTEM}
+export VICTOR_MODULEPATH_ROOT=${VICTOR_WORK}/modulefiles/${TACC_SYSTEM}
 
 module use ${VICTOR_MODULEPATH_ROOT}/Core
 export MODULEPATH=$( splitpath MODULEPATH | grep -v intel24 | assemblepath )

@@ -12,8 +12,10 @@ echo "module unload intel and others"
 module unload intel oneapi gcc impi mvapich2 python3 python2 2>/dev/null
 # module list
 
-export VICTOR_WORK=/work2/00434/eijkhout/stampede3
-export VICTOR_MODULEPATH_ROOT=${VICTOR_WORK}/modulefiles
+export VICTOR_WORK=/scratch/00434/eijkhout
+## /work2/00434/eijkhout/stampede3
+export MODULEROOT=${VICTOR_WORK}/modulefiles/${TACC_SYSTEM}
+export VICTOR_MODULEPATH_ROOT=${VICTOR_WORK}/modulefiles/${TACC_SYSTEM}
 
 module use /scratch/projects/compilers/modulefiles
 ## 24.2 is on scratch
