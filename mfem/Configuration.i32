@@ -1,6 +1,6 @@
 ################################################################
 ####
-#### Makefile for Mfem installation
+#### Makefile for Mfem installation, 32 bit
 ####
 ################################################################
 
@@ -15,7 +15,7 @@ GITREPO = git@github.com:mfem/mfem.git
 
 HYPREVERSION = 3.2.1
 # 2.31.0
-HYPRELOAD = ${HYPREVERSION}
+HYPRELOAD = ${HYPREVERSION}-i32
 PETSCVERSION = 3.25
 PETSCLOAD = ${PETSCVERSION}
 
@@ -23,7 +23,7 @@ MODE = mpi
 
 BUILDSYSTEM = cmake
 
-MODULES = blaslapack adios2 hypre/${HYPRELOAD} metis petsc/${PETSCLOAD}
+MODULES = adios2 hypre/${HYPRELOAD} metis petsc/${PETSCLOAD}
 
 ##
 ## petsc problem:
@@ -38,6 +38,8 @@ MODULENOTES = 32-bit version
 
 include Configuration.dependencies
 
+return
+
 nopetsc = \
     -D PETSC_LIBRARIES=${PETSC_DIR}/lib \
     -D PETSC_INCLUDES=${PETSC_DIR}/include \
@@ -45,7 +47,6 @@ nopetsc = \
     -D DOXYGEN_EXECUTABLE=${TACC_DOXYGEN_BIN}/doxygen \
     -D foo=bar
 
-return
 ## https://github.com/mfem/mfem/issues/4527
 CUDAFLAGS = -allow-unsupported-compiler -Xcompiler -std=gnu++14
 gpu :
