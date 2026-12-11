@@ -22,4 +22,4 @@ CMAKEFLAGS = \
 HASBIN=1
 PREFIXPATHSET = 1
 
-COMPILER=gcc export I_MPI_FCFLAGS="-I${TACC_IMPI_INC}/mpi/gfortran/11.1.0"
+# COMPILER=gcc export I_MPI_FCFLAGS="-I${TACC_IMPI_INC}/mpi/gfortran/11.1.0"
