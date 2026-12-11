@@ -1,0 +1,23 @@
+################################################################
+####
+#### Configuration for Scotch installation
+####
+#### note: also comes in C++ and Fortran download
+#### 
+#### see release_docs/INSTALL_CMake.txt
+#### 
+################################################################
+
+PACKAGE = scotch
+ABOUT = Package for graph and mesh/hypergraph partitioning, graph clustering, and sparse matrix ordering.
+CATEGORY = library, graphing
+URL = https://www.labri.fr/perso/pelegrin/scotch/ \
+    https://gitlab.inria.fr/scotch/scotch
+PACKAGEVERSION = 7.0.12
+# 7.0.18
+DOWNLOADURL = https://gitlab.inria.fr/scotch/scotch/-/archive/v${PACKAGEVERSION}/scotch-v${PACKAGEVERSION}.tar.gz
+GITREPO = https://gitlab.inria.fr/scotch/scotch.git
+
+MODE = mpi
+BUILDSYSTEM = cmake
+include Configuration.dependencies
