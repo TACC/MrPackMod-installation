@@ -169,8 +169,8 @@ HAS_SCALAPACK==ON PETSCFLAGS += --with-scalapack=yes --download-scalapack=yes --
 ##
 ## Modulefile stuff
 ##
-INSTALLEXT = ${ARCH}
 INSTALLVARIANT = ${ARCH}
+# can go? INSTALLEXT = ${ARCH}
 PETSCARCH = ${PACKAGEVERSION}
 ARCH!="" PETSCARCH *= -${ARCH}
 MODULEVERSION = ${PETSCARCH}
