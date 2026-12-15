@@ -1,6 +1,7 @@
 ################################################################
 ####
-#### Makefile for Entity installation
+#### MrPackMod configuration for Entity installation
+#### cpu version, parallel
 ####
 ################################################################
 
@@ -8,13 +9,17 @@ PACKAGE = entity
 ABOUT = New generation astrophysical plasma simulation code with CPU/GPU portability
 CATEGORY = application, astrophysics
 URL = https://github.com/entity-toolkit/entity
-PACKAGEVERSION = 1.4.5
-note 1.5.7 out
+PACKAGEVERSION = 1.5.7
 DOWNLOADURL = https://github.com/entity-toolkit/entity/archive/refs/tags/v${PACKAGEVERSION}.tar.gz
 GITREPO = https://github.com/entity-toolkit/entity.git
 MODE = mpi
 
 BUILDSYSTEM = cmake
+
+include Configuration.dependencies
+
+exit
+
 MODULES = phdf5
 # kokkos adios2 
 

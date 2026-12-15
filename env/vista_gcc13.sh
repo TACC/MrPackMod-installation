@@ -1,5 +1,5 @@
 module reset
-module use ${WORK}/modulefiles/Core
+module use ${SCRATCH}/modulefiles/${TACC_SYSTEM}/Core
 module load gcc/13.2.0
 echo -e "\ngcc loaded\n"
 modulelist

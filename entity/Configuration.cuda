@@ -1,6 +1,7 @@
 ################################################################
 ####
-#### Makefile for Entity installation
+#### MrPackMod configuration for Entity installation
+#### gpu version, sequential
 ####
 #### nvcc error   : '"$CICC_PATH/cicc"' died due to signal 11 (Invalid memory reference)
 #### nvcc error   : '"$CICC_PATH/cicc"' core dumped
@@ -12,8 +13,7 @@ ABOUT = New generation astrophysical plasma simulation code with CPU/GPU portabi
 CATEGORY = application, physics
 URL = https://github.com/entity-toolkit/entity
 DOCURL = https://entity-toolkit.github.io/wiki/content/1-getting-started/1-compile-run/#configuring-compiling
-PACKAGEVERSION = 1.4.4
-note 1.5.7 out
+PACKAGEVERSION = 1.5.7
 DOWNLOADURL = https://github.com/entity-toolkit/entity/archive/refs/tags/v${PACKAGEVERSION}.tar.gz
 GITREPO = https://github.com/entity-toolkit/entity.git
 
@@ -22,37 +22,4 @@ MODE = seq
 
 BUILDSYSTEM = cmake
 
-MODE==seq HAVEMPI = OFF
-MODE==mpi HAVEMPI = ON
-
-MODE==seq HDF5 = ${TACC_HDF5_DIR}
-MODE==mpi HDF5 = ${TACC_PHDF5_DIR}
-
-#MODE==mpi MODULES = adios2
-MODULES += cuda
-#MODULES += kokkos/*.*.*cuda 
-
-MODE==seq MODULES += hdf5
-MODE==mpi MODULES += phdf5
-MODE==seq HDF5ROOT = ${TACC_HDF5_DIR}
-MODE==mpi HDF5ROOT = ${TACC_PHDF5_DIR}
-
-SYSTEM==frontera COMPUTE = TURING75
-SYSTEM==ls6       COMPUTE = TURING75
-SYSTEM==stampede3 COMPUTE = HOPPER90
-SYSTEM==vista     COMPUTE = HOPPER90
-
-export NVCC_APPEND_FLAGS='-allow-unsupported-compiler' 
-INSTALLVARIANT=cuda
-MODULEVERSIONEXTRA=cuda 
-CMAKEFLAGS =  \
-    -D output=ON -D mpi=${HAVEMPI} \
-    -D GPU_AWARE_MPI=OFF \
-    -D Kokkos_ARCH_${COMPUTE}=ON \
-    -D pgen=shock \
-    -D HDF5_ROOT=${HDF5ROOT} \
-    -D Kokkos_ENABLE_CUDA=ON 
-
-HASBIN = 1
-NOINC = 1
-NOLIB = 1
+include Configuration.dependencies

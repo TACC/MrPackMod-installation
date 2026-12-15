@@ -1,0 +1,43 @@
+################################################################
+####
+#### Common settings for Entity install
+####
+################################################################
+
+MODE==seq HAVEMPI = OFF
+MODE==mpi HAVEMPI = ON
+
+MODE==seq HDF5 = ${TACC_HDF5_DIR}
+MODE==mpi HDF5 = ${TACC_PHDF5_DIR}
+
+#MODE==mpi MODULES = adios2
+MODULE==seq MODULES += cuda
+
+#MODULES += kokkos/*.*.*cuda 
+HAS_KOKKOS=OFF
+KOKKOS_HAS_CUDA=OFF
+
+MODE==seq MODULES += hdf5
+MODE==mpi MODULES += phdf5
+MODE==seq HDF5ROOT = ${TACC_HDF5_DIR}
+MODE==mpi HDF5ROOT = ${TACC_PHDF5_DIR}
+
+SYSTEM==frontera COMPUTE = TURING75
+SYSTEM==ls6       COMPUTE = TURING75
+SYSTEM==stampede3 COMPUTE = HOPPER90
+SYSTEM==vista     COMPUTE = HOPPER90
+
+export NVCC_APPEND_FLAGS='-allow-unsupported-compiler' 
+INSTALLVARIANT=cuda
+MODULEVERSIONEXTRA=cuda 
+CMAKEFLAGS =  \
+    -D output=ON -D mpi=${HAVEMPI} \
+    -D GPU_AWARE_MPI=OFF \
+    -D Kokkos_ARCH_${COMPUTE}=${HAS_KOKKOS} \
+    -D pgen=shock \
+    -D HDF5_ROOT=${HDF5ROOT} \
+    -D Kokkos_ENABLE_CUDA=${KOKKOS_HAS_CUDA}
+
+HASBIN = 1
+NOINC = 1
+NOLIB = 1
