@@ -9,7 +9,7 @@ ABOUT = New generation astrophysical plasma simulation code with CPU/GPU portabi
 CATEGORY = application, astrophysics
 URL = https://github.com/entity-toolkit/entity
 PACKAGEVERSION = 1.4.5
-note 1.5.7 out
+note 1.5.8 out
 DOWNLOADURL = https://github.com/entity-toolkit/entity/archive/refs/tags/v${PACKAGEVERSION}.tar.gz
 GITREPO = https://github.com/entity-toolkit/entity.git
 MODE = mpi
