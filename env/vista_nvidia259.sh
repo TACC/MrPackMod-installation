@@ -10,8 +10,8 @@ module -t list 2>&1 \
 ## My modules
 ##
 module unload nvidia openmpi cuda 2>/dev/null
-export MODULEPATH=${WORK}/modulefiles/Core\
-:${WORK}/modulefiles/Compiler/nvidia/25.9\
+export MODULEPATH=${SCRATCH}/modulefiles/${TACC_SYSTEM}/Core\
+:${SCRATCH}/modulefiles/${TACC_SYSTEM}/Compiler/nvidia/25.9\
 :${MODULEPATH}
 module load nvidia/25.9
 module load openmpi/5.0.8

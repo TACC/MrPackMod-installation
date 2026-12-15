@@ -7,7 +7,7 @@ module reset
 ##
 ## My modules
 ##
-export MODULEPATH=${WORK}/modulefiles/Core:${MODULEPATH}
+export MODULEPATH=${SCRATCH}/modulefiles/${TACC_SYSTEM}/Core:${MODULEPATH}
 module load nvidia/24.9
 module load openmpi/5.0.5_nvc249
 module load nvpl nvidia_math
