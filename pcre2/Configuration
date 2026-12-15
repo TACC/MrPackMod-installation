@@ -11,7 +11,7 @@ ABOUT = Perl-compatible Regular Expressions
 CATEGORY = library, programming
 URL = https://github.com/PCRE2Project/pcre2
 PACKAGEVERSION = 10.48
-# 10.49
+# 10.50
 DOWNLOADURL = https://github.com/PCRE2Project/pcre2/archive/refs/tags/pcre2-${PACKAGEVERSION}.tar.gz
 GITREPO = https://github.com/PhilipHazel/pcre2.git
 MODE = seq
