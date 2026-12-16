@@ -11,7 +11,7 @@ PACKAGE = fargparse
 URL = https://github.com/Goddard-Fortran-Ecosystem/fArgParse
 PACKAGEVERSION = 1.12.0
 PACKAGEVERSION_MAJORMINOR = 1.12
-note  1.13.1 out
+note 1.14.0 out
 
 MODE = seq
 MODULES = 
