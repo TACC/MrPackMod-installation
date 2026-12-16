@@ -11,7 +11,7 @@ URL = https://petsc.org
 SOFTWAREURL = https://petsc.org/release/install/download/
 
 PACKAGEVERSION = 3.26
-PACKAGEVERSION_DOWNLOAD = 3.26.0
+PACKAGEVERSION_DOWNLOAD = 3.26.2
 DOWNLOADURL = https://web.cels.anl.gov/projects/petsc/download/release-snapshots/petsc-${PACKAGEVERSION_DOWNLOAD}.tar.gz
 GITREPO = https://gitlab.com/petsc/petsc.git
 BRANCH = main
@@ -135,6 +135,9 @@ HAS_PARMETIS==ON MODULENOTE += parmetis
 HAS_SCALAPACK=ON
 INSTALLATION==small HAS_SCALAPACK=OFF
 HAS_FORTRAN==OFF    HAS_SCALAPACK=OFF
+INSTALLATION==small HAS_SCALAPACK=OFF
+note Check why we can't compile scalapack with nvidia
+COMPILER==nvidia    HAS_SCALAPACK=OFF
 #? HAS_CUDA==ON      HAS_SCALAPACK=OFF
 HAS_SCALAPACK==ON MODULENOTE += scalapack
 

@@ -7,6 +7,6 @@ module reset
 ##
 ## My modules
 ##
-export MODULEPATH=${WORK}/modulefiles/Core:${MODULEPATH}
+export MODULEPATH=${SCRATCH}/modulefiles/${TACC_SYSTEM}/Core:${MODULEPATH}
 module load nvidia/24.7
 module load nvpl
