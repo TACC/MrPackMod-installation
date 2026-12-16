@@ -11,6 +11,7 @@ ABOUT = A parallel Fortran logger
 URL = https://github.com/Goddard-Fortran-Ecosystem/pFlogger
 PACKAGEVERSION = 1.18.1
 PACKAGEVERSION_MAJORMINOR = 1.18
+# note 1.20.0 out
 
 MODE = mpi
 MODULES = yafyaml

@@ -11,6 +11,7 @@ ABOUT = Yet Another Fortran YAML
 URL = https://github.com/Goddard-Fortran-Ecosystem/yaFyaml
 PACKAGEVERSION = 1.2.0
 PACKAGEVERSION_MAJORMINOR = 1.2
+# note 1.9.0 out
 
 MODE = mpi
 MODULES = 
