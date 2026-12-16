@@ -454,4 +454,5 @@ include ${MAKEINCLUDES}/Make.git
 include ${MAKEINCLUDES}/Make.download
 
 clean ::
-	@/bin/rm -f *job.o[0-9]* archs-* *setnames petscinstalljob* 
+	@/bin/rm -f *job.o[0-9]* archs-* *setnames petscinstalljob*
+	@/bin/rm -rf mpmscripts*

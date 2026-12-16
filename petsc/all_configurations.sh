@@ -2,27 +2,26 @@
 
 function usage () {
     echo "Usage: $1 [ -h ] [ -j 123 ] [ -l : list only ] [ -t : trace ]"
-    echo "    [ -f : skip fortran ]"
-    # echo "    [ --install big/small]"
+    echo "    [ -f : skip fortran ] [ --small : no external ]"
 }
 
 export petscversion=$( mpm.py version )
-export installation=big
 fortran=ON
 jcount=6
 dolist=
+installation="big"
 traceflag=
 while [ $# -gt 0 ] ; do
     if [ $1 = "-h" ] ; then
 	usage && exit
-    elif [ $1 == "--install" ] ; then
-    	shift && installation=$1 && shift
     elif [ "$1" = "-f" ] ; then
 	fortran=OFF && shift
     elif [ "$1" = "-j" ] ; then
 	shift && jcount=$1 && shift
     elif [ "$1" = "-l" ] ; then
 	dolist=1 && shift
+    elif [ "$1" = "--small" ] ; then
+	installation="small" && shift
     elif [ "$1" = "-t" ] ; then
 	traceflag="-t" && shift
     else
@@ -54,8 +53,12 @@ for cuda in ON OFF ; do
 		echo -e "================\nInstalling with:\ncuda=${cuda}\nint=${i}\nscalar=${s}\ndebug=${d}\nfortran=${fortran}"
 		echo -e "\n\nExtension: $ext\n================\n"
 
-		scriptsdir=${PWD}/mpm_scripts_${ext}		   
-		SCRIPTSDIR=${scriptsdir} \
+		if [ -z "${ext}" ] ; then
+		    scriptsdirextra="vanilla"
+		else
+		    scriptsdirextra="${ext}"
+		fi
+		SCRIPTSDIREXTRA=${scriptsdirextra} \
        		INSTALLATION=${installation} \
 		HAS_FORTRAN=${fortran} \
 		\
