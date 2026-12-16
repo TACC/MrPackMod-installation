@@ -20,7 +20,7 @@ module -t list 2>&1 \
 #
 echo -e "\nPossible openmpi:"
 module -t avail openmpi
-OMPI_VERSION=5.0.9
+OMPI_VERSION=5.0.11
 module -t load openmpi/${OMPI_VERSION}
 module -t list 2>&1 \
     | awk '{v=v " " $1} END { print "Modules: " v }'
