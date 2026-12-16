@@ -2,27 +2,26 @@
 
 function usage () {
     echo "Usage: $1 [ -h ] [ -j 123 ] [ -l : list only ] [ -t : trace ]"
-    echo "    [ -f : skip fortran ]"
-    # echo "    [ --install big/small]"
+    echo "    [ -f : skip fortran ] [ --small : no external ]"
 }
 
 export petscversion=$( mpm.py version )
-export installation=big
 fortran=ON
 jcount=6
 dolist=
+installation="big"
 traceflag=
 while [ $# -gt 0 ] ; do
     if [ $1 = "-h" ] ; then
 	usage && exit
-    elif [ $1 == "--install" ] ; then
-    	shift && installation=$1 && shift
     elif [ "$1" = "-f" ] ; then
 	fortran=OFF && shift
     elif [ "$1" = "-j" ] ; then
 	shift && jcount=$1 && shift
     elif [ "$1" = "-l" ] ; then
 	dolist=1 && shift
+    elif [ "$1" = "--small" ] ; then
+	installation="small" && shift
     elif [ "$1" = "-t" ] ; then
 	traceflag="-t" && shift
     else
@@ -31,6 +30,11 @@ while [ $# -gt 0 ] ; do
 done
 
 for cuda in ON OFF ; do
+    if [ "${cuda}" = "ON" ] ; then
+	hasfortran=OFF
+    else
+	hasfortran=${fortran}
+    fi
     for i in 64 32 ; do
 	export INTSIZE=$i
 	for s in single real complex ; do
@@ -51,13 +55,17 @@ for cuda in ON OFF ; do
 		    continue
 		fi
 
-		echo -e "================\nInstalling with:\ncuda=${cuda}\nint=${i}\nscalar=${s}\ndebug=${d}\nfortran=${fortran}"
-		echo -e "\n\nExtension: $ext\n================\n"
+		echo -e "================\nInstalling with:\nHAS_CUDA=${cuda} INTSIZE=${i} SCALAR=${s} DEBUG=${d} HAS_FORTRAN=${hasfortran}"
+		echo -e "\nExtension: $ext\n================\n"
 
-		scriptsdir=${PWD}/mpm_scripts_${ext}		   
-		SCRIPTSDIR=${scriptsdir} \
+		if [ -z "${ext}" ] ; then
+		    scriptsdirextra="vanilla"
+		else
+		    scriptsdirextra="${ext}"
+		fi
+		SCRIPTSDIREXTRA=${scriptsdirextra} \
        		INSTALLATION=${installation} \
-		HAS_FORTRAN=${fortran} \
+		HAS_FORTRAN=${hasfortran} \
 		\
 		HAS_CUDA=${cuda} INTSIZE=$i SCALAR=${SCALAR} DEBUG=${d} \
 	        \
