@@ -72,7 +72,7 @@ for cuda in ON OFF ; do
 		    else
 			scriptsdirextra="${ext}"
 		    fi
-		    SCRIPTSDIREXTRA=${scriptsdirextra} \
+		    eval SCRIPTSDIREXTRA=${scriptsdirextra} \
        		    INSTALLATION=${installation} \
 		    HAS_FORTRAN=${hasfortran} \
 		    \
