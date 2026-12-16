@@ -30,6 +30,11 @@ while [ $# -gt 0 ] ; do
 done
 
 for cuda in ON OFF ; do
+    if [ "${cuda}" = "ON" ] ; then
+	hasfortran=OFF
+    else
+	hasfortran=${fortran}
+    fi
     for i in 64 32 ; do
 	export INTSIZE=$i
 	for s in single real complex ; do
@@ -50,8 +55,8 @@ for cuda in ON OFF ; do
 		    continue
 		fi
 
-		echo -e "================\nInstalling with:\ncuda=${cuda}\nint=${i}\nscalar=${s}\ndebug=${d}\nfortran=${fortran}"
-		echo -e "\n\nExtension: $ext\n================\n"
+		echo -e "================\nInstalling with:\nHAS_CUDA=${cuda} INTSIZE=${i} SCALAR=${s} DEBUG=${d} HAS_FORTRAN=${hasfortran}"
+		echo -e "\nExtension: $ext\n================\n"
 
 		if [ -z "${ext}" ] ; then
 		    scriptsdirextra="vanilla"
@@ -60,7 +65,7 @@ for cuda in ON OFF ; do
 		fi
 		SCRIPTSDIREXTRA=${scriptsdirextra} \
        		INSTALLATION=${installation} \
-		HAS_FORTRAN=${fortran} \
+		HAS_FORTRAN=${hasfortran} \
 		\
 		HAS_CUDA=${cuda} INTSIZE=$i SCALAR=${SCALAR} DEBUG=${d} \
 	        \
