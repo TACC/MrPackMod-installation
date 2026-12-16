@@ -31,7 +31,7 @@ done
 
 function setversions () {
     ext=""
-    if { "$p" = "single" ]  ; then ext="${ext}${p}"; fi
+    if [ "$p" = "single" ]  ; then ext="${ext}${p}"; fi
     if [ "$s" != "real" ]   ; then ext="${ext}$s" ; fi
     if [ "$i" = "64" ]      ; then ext="${ext}i64" ; fi
     if [ "${cuda}" = "ON" ] ; then ext="${ext}cuda" ; fi
