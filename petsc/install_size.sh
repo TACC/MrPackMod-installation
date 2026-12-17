@@ -3,8 +3,8 @@
 jcount=6
 pversion=
 function usage() {
-    echo "Usage: $0 [ -h ] [ -v : leave null for default ]"
-    echo "    [ -j jpar (default: ${jcount}) ]"
+    echo "Usage: $0 [ -h ] [ -v : petsc version, leave null for default ]"
+    echo "    [ -j jpar (default: ${jcount}) ] [ -t : mpm trace ]"
     echo "    [ -e customext ]"
     echo "    [ -4 : include petsc/slepc4py ] [ -5 : skip hdf5 ]"
     echo "    [ -f : skip fortran ] [ -8 : f08 support ]"
@@ -21,6 +21,7 @@ p4p=0
 cuda=0
 kokkos=0
 customext=
+traceflag=
 while [ $# -gt 0 ] ; do
     if [ $1 = "-h" ] ; then
 	usage && exit 0
@@ -43,6 +44,9 @@ while [ $# -gt 0 ] ; do
 	shift && jcount=$1 && shift
     elif [ $1 = "-k" ] ; then
 	kokkos=1 && shift
+    elif [ $1 = "-t" ] ; then 
+	echo " .. mpm tracing"
+	traceflag="-t" && shift
     elif [ $1 = "-u" ] ; then 
 	echo " .. using CUDA"
 	cuda=1 && shift

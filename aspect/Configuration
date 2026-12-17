@@ -11,6 +11,8 @@ URL = https://aspect.geodynamics.org/
 CODEURL = https://github.com/geodynamics/aspect
 DOCURL = https://community.geodynamics.org/c/aspect/13
 PACKAGEVERSION = 3.0.0
+DOWNLOADURL = https://github.com/geodynamics/aspect/releases/download/v${PACKAGEVERSION}/aspect-${PACKAGEVERSION}.tar.gz
+
 MODE = mpi
 MODULES = dealii
 #/9.>3
@@ -24,5 +26,3 @@ PREFIXPATHSET = 1
 CPTOINSTALLDIR = cookbooks
 DEPENDSONCURRENT = boost
 HASBIN = 1
-
-DOWNLOADURL = https://github.com/geodynamics/aspect/releases/download/v${PACKAGEVERSION}/aspect-${PACKAGEVERSION}.tar.gz

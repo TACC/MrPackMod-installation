@@ -15,6 +15,6 @@ module reset
 ##
 ## My modules
 ##
-export MODULEPATH=${WORK}/modulefiles/Core:${MODULEPATH}
+export MODULEPATH=${SCRATCH}/modulefiles/${TACC_SYSTEM}/Core:${MODULEPATH}
 module load nvhpc-hpcx/24.3
 module load nvpl

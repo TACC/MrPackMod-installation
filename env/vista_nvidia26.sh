@@ -11,8 +11,8 @@ module -t list 2>&1 \
 ##
 NV_VERSION=26.9
 module unload nvidia openmpi cuda 2>/dev/null
-export MODULEPATH=${WORK}/modulefiles/Core\
-:${WORK}/modulefiles/Compiler/nvidia/${NV_VERSION}\
+export MODULEPATH=${SCRATCH}/modulefiles/${TACC_SYSTEM}/Core\
+:${SCRATCH}/modulefiles/${TACC_SYSTEM}/Compiler/nvidia/${NV_VERSION}\
 :${MODULEPATH}
 module -t load nvidia/${NV_VERSION}
 module -t list 2>&1 \
@@ -20,7 +20,7 @@ module -t list 2>&1 \
 #
 echo -e "\nPossible openmpi:"
 module -t avail openmpi
-OMPI_VERSION=5.0.9
+OMPI_VERSION=5.0.11
 module -t load openmpi/${OMPI_VERSION}
 module -t list 2>&1 \
     | awk '{v=v " " $1} END { print "Modules: " v }'
@@ -30,7 +30,7 @@ module -t avail cuda
 cudaversion=13.3
 module -t load cuda/${cudaversion}
 MODULEPATH=\
-${WORK}/modulefiles/Compiler/nvidia/${NV_VERSION}\
+${SCRATCH}/modulefiles/${TACC_SYSTEM}/Compiler/nvidia/${NV_VERSION}\
 :${MODULEPATH}
 echo "now available openmpi:"
 module -t avail openmpi

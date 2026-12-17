@@ -10,7 +10,7 @@ CATEGORY = library, I/O
 URL = https://github.com/HEASARC/cfitsio
 CODEURL = https://heasarc.gsfc.nasa.gov/fitsio/
 PACKAGEVERSION = 4.6.4
-# 4.7.0
+note 4.8.0 out
 MODE = seq
 
 BUILDSYSTEM = autotools
