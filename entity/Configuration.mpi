@@ -15,7 +15,7 @@ GITREPO = https://github.com/entity-toolkit/entity.git
 MODE = mpi
 
 BUILDSYSTEM = cmake
-MODULES = phdf5 adios2 kokkos
+MODULES = phdf5 adios2 kokkos/5.3.0-omp
 
 include Configuration.dependencies
 
