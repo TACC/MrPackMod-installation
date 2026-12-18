@@ -9,28 +9,20 @@ PACKAGE = entity
 ABOUT = New generation astrophysical plasma simulation code with CPU/GPU portability
 CATEGORY = application, astrophysics
 URL = https://github.com/entity-toolkit/entity
-PACKAGEVERSION = 1.5.7
-note 1.5.8 out
+DOCURL = https://entity-toolkit.github.io/wiki/content/1-getting-started/1-compile-run/#configuring-compiling
+PACKAGEVERSION = 1.5.8
 DOWNLOADURL = https://github.com/entity-toolkit/entity/archive/refs/tags/v${PACKAGEVERSION}.tar.gz
 GITREPO = https://github.com/entity-toolkit/entity.git
+
 MODE = mpi
 
 BUILDSYSTEM = cmake
+MODULES = 
+HAS_CUDA = OFF
+HAS_KOKKOS = ON
+KOKKOS_MODULE = 5.3.0-omp
+
+INSTALLVARIANT = mpi
+MODULEVERSIONEXTRA = mpi
 
 include Configuration.dependencies
-
-exit
-
-MODULES = phdf5
-# kokkos adios2 
-
-# see `pgens' directory for choices
-CMAKEFLAGS =  \
-    -D output=ON -D mpi=ON \
-    -D pgen=shock
-#    -D HDF5_ROOT=${TACC_PHDF5_DIR}
-HASBIN = 1
-NOINC = 1
-NOLIB = 1
-
-## ???? export HDF5_ROOT=${TACC_PHDF5_DIR} 

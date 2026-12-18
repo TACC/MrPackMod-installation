@@ -1,7 +1,7 @@
 ################################################################
 ####
 #### MrPackMod configuration for Entity installation
-#### gpu version, sequential
+#### gpu version, parallel
 ####
 #### nvcc error   : '"$CICC_PATH/cicc"' died due to signal 11 (Invalid memory reference)
 #### nvcc error   : '"$CICC_PATH/cicc"' core dumped
@@ -13,14 +13,20 @@ ABOUT = New generation astrophysical plasma simulation code with CPU/GPU portabi
 CATEGORY = application, physics
 URL = https://github.com/entity-toolkit/entity
 DOCURL = https://entity-toolkit.github.io/wiki/content/1-getting-started/1-compile-run/#configuring-compiling
-PACKAGEVERSION = 1.5.7
-note 1.5.8 out
+PACKAGEVERSION = 1.5.8
 DOWNLOADURL = https://github.com/entity-toolkit/entity/archive/refs/tags/v${PACKAGEVERSION}.tar.gz
 GITREPO = https://github.com/entity-toolkit/entity.git
 
-# MODE = mpi
-MODE = seq
+MODE = mpi
 
 BUILDSYSTEM = cmake
+MODULES = cuda 
+HAS_CUDA = ON
+HAS_KOKKOS = ON
+KOKKOS_MODULE = 5.3.0-cuda
+
+INSTALLVARIANT = cuda
+MODULEVERSIONEXTRA = cuda 
 
 include Configuration.dependencies
+
