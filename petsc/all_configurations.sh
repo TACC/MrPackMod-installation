@@ -31,7 +31,7 @@ done
 
 function setversions () {
     ext=""
-    if { "$p" = "single" ]  ; then ext="${ext}${p}"; fi
+    if [ "$p" = "single" ]  ; then ext="${ext}${p}"; fi
     if [ "$s" != "real" ]   ; then ext="${ext}$s" ; fi
     if [ "$i" = "64" ]      ; then ext="${ext}i64" ; fi
     if [ "${cuda}" = "ON" ] ; then ext="${ext}cuda" ; fi
@@ -72,7 +72,7 @@ for cuda in ON OFF ; do
 		    else
 			scriptsdirextra="${ext}"
 		    fi
-		    SCRIPTSDIREXTRA=${scriptsdirextra} \
+		    eval SCRIPTSDIREXTRA=${scriptsdirextra} \
        		    INSTALLATION=${installation} \
 		    HAS_FORTRAN=${hasfortran} \
 		    \
