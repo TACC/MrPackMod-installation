@@ -23,7 +23,8 @@ MODULES =
 BUILDSYSTEM = cmake
 
 HAS_CUDA = OFF
-HAS_HDF5 = ON
-HAS_FORTRAN = ON
+
+INSTALLVARIANT = mpi
+MODULEVERSIONEXTRA = mpi
 
 include Configuration.flags
