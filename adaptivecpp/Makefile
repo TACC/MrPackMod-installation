@@ -8,7 +8,7 @@ PACKAGE = adaptivecpp
 ABOUT = The independent, community-driven compiler for C++-based heterogeneous programming models.
 URL = https://github.com/AdaptiveCpp/AdaptiveCpp
 PACKAGEVERSION = 23.10.0
-# 25.10.0
+# note 26.10.0 out
 MODULES = boost clang
 MODE = seq
 
