@@ -24,7 +24,8 @@ BUILDSYSTEM = cmake
 
 ## can use hdf5, kokkos, zlib
 HAS_CUDA = ON
-HAS_HDF5 = ON
-HAS_FORTRAN = OFF
+
+INSTALLVARIANT = cuda
+MODULEVERSIONEXTRA = cuda
 
 include Configuration.flags
