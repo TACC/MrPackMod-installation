@@ -1,12 +1,21 @@
 PACKAGE = qt
+URL = https://github.com/qt/qt5
 ABOUT = Qt super module
+URL = https://github.com/qt/qt5
+CATEGORY = application, graphics
 PACKAGEVERSION = 6.12.1
 DOWNLOADURL = https://github.com/qt/qt5/archive/refs/tags/v${PACKAGEVERSION}.tar.gz
+DOCURL = https://doc.qt.io/qt-6/index.html
+INSTALLURL = https://doc.qt.io/qt-6/build-sources.html
 GITREPO = https://github.com/qt/qt5.git
 SUBMODULE = 1
 
 MODE = seq
 BUILDSYSTEM = cmake
+CMAKEFLAGS = \
+    -D CMAKE_C_FLAGS='-fno-stack-protector' \
+    -D CMAKE_CXX_FLAGS='-fno-stack-protector' \
+    -D CMAKE_EXE_LINKER_FLAGS='-fno-stack-protector'
 
 PKGCONFIGLIB = 1
 PREFIXPATHSET = 1
