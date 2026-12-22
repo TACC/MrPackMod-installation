@@ -66,14 +66,6 @@ INTSIZE==64 PETSCFLAGS += --with-64-bit-indices=1
 INTSIZE==64 ARCH *= i64
 
 ##
-## Debug
-##
-DEBUG=OFF
-DEBUG==OFF PETSCFLAGS += --with-debug=no
-DEBUG==ON  PETSCFLAGS += --with-debug=yes
-DEBUG==ON  ARCH *= debug
-
-##
 ## External Packages, unless small installation
 ##
 INSTALLATION=big
@@ -113,9 +105,20 @@ HAS_KOKKOS==ON MODULENOTE += kokkos
 # problem
 HAS_MPE=OFF
 
+##
+## Cuda goes into the arch
+##
 HAS_CUDA==ON MODULES += cuda
 HAS_CUDA==ON MODULENOTE += cuda
 HAS_CUDA==ON ARCH *= cuda
+
+##
+## Debug goes into the arch
+##
+DEBUG=OFF
+DEBUG==OFF PETSCFLAGS += --with-debug=no
+DEBUG==ON  PETSCFLAGS += --with-debug=yes
+DEBUG==ON  ARCH *= debug
 
 #
 # Mumps depends on Metis & Parmetis
@@ -183,3 +186,8 @@ PKGCONFIGLIB = pkgconfig
 LOGS = \
     ${SRCDIR}/${PETSCARCH}/lib/petsc/conf/configure.log \
     ${SRCDIR}/${PETSCARCH}/lib/petsc/conf/make.log
+
+##
+## Cleanup
+##
+POSTINSTALL = cd ${SRCDIR} && rm -rf ${PACKAGEVERSION}*
