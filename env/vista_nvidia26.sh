@@ -15,28 +15,31 @@ export MODULEPATH=${SCRATCH}/modulefiles/${TACC_SYSTEM}/Core\
 :${SCRATCH}/modulefiles/${TACC_SYSTEM}/Compiler/nvidia/${NV_VERSION}\
 :${MODULEPATH}
 module -t load nvidia/${NV_VERSION}
-module -t list 2>&1 \
-    | awk '{v=v " " $1} END { print "Modules: " v }'
-#
+# module -t list 2>&1 \
+#     | awk '{v=v " " $1} END { print "Modules: " v }'
+
 echo -e "\nPossible openmpi:"
 module -t avail openmpi
 OMPI_VERSION=5.0.11
 module -t load openmpi/${OMPI_VERSION}
-module -t list 2>&1 \
-    | awk '{v=v " " $1} END { print "Modules: " v }'
-#
-echo -n "\nPossible cuda:"
+# module -t list 2>&1 \
+#     | awk '{v=v " " $1} END { print "Modules: " v }'
+
+echo -e "\nPossible cuda:"
 module -t avail cuda
 cudaversion=13.3
+
+echo -e "\nLoading cuda/${cudaversion}"
 module -t load cuda/${cudaversion}
 MODULEPATH=\
 ${SCRATCH}/modulefiles/${TACC_SYSTEM}/Compiler/nvidia/${NV_VERSION}\
 :${MODULEPATH}
-echo "now available openmpi:"
+
+echo -e "\nNow available openmpi:"
 module -t avail openmpi
 module -t load openmpi/${OMPI_VERSION}
 
-echo "Load nvpl/math"
+echo -e "\nLoad nvpl/math"
 module -t load nvpl nvidia_math
 
 # #module load nvhpc-hpcx

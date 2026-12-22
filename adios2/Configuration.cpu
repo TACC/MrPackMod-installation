@@ -11,6 +11,7 @@ PACKAGE = adios2
 ABOUT = The Adaptable Input/Output System version 2
 CATEGORY = library, I/O
 URL = https://github.com/ornladios/ADIOS2
+DOCURL = https://adios2.readthedocs.io/en/latest/setting_up/setting_up.html
 PACKAGEVERSION = 2.12.1
 note 2.13.0 out
 DOWNLOADURL = https://github.com/ornladios/ADIOS2/archive/refs/tags/v${PACKAGEVERSION}.tar.gz
