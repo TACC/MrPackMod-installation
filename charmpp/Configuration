@@ -10,7 +10,7 @@ CATEGORY = library, programming
 URL = https://charmplusplus.org/
 CODEURL = https://github.com/UIUC-PPL/charm
 PACKAGEVERSION = 8.0.1
-note 8.1.2 out
+note 8.1.3 out
 DOWNLOADURL = https://github.com/charmplusplus/charm/archive/refs/tags/v${PACKAGEVERSION}.tar.gz
 MODE = mpi
 
