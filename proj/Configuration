@@ -9,8 +9,7 @@ PACKAGE = proj
 ABOUT = Cartographic Projections and Coordinate Transformations Library
 CATEGORY = application, geography
 URL = https://github.com/OSGeo/PROJ
-PACKAGEVERSION = 9.8.1
-note 9.9.1 is out
+PACKAGEVERSION =  9.9.1
 DOWNLOADURL = https://github.com/OSGeo/PROJ/archive/refs/tags/${PACKAGEVERSION}.tar.gz
 GITREPO = https://github.com/OSGeo/PROJ.git
 
