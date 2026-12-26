@@ -11,8 +11,7 @@ URL = http://p4est.org/
 CODEURL = https://github.com/cburstedde/p4est
 MODE = mpi
 
-PACKAGEVERSION = 2.8.7
-note 2.8.8 out
+PACKAGEVERSION = 2.8.8
 DOWNLOADURL = https://github.com/cburstedde/p4est/releases/download/v${PACKAGEVERSION}/p4est-${PACKAGEVERSION}.tar.gz
 
 GITREPO = https://github.com/cburstedde/p4est.git
@@ -34,7 +33,8 @@ CMAKEFLAGS = \
 ##
 # https://github.com/cburstedde/p4est/issues/351
 # https://github.com/cburstedde/p4est/issues/359
-# CPLIBtoLIB64 = 1
 PKGCONFIGLIB = 1
 PREFIXPATHSET = 1
+## CPLIBtoLIB64 = 1
+## LINKLIBtoLIB64 = 1
 
