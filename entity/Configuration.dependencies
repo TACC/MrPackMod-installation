@@ -4,6 +4,17 @@
 ####
 ################################################################
 
+##
+## MPI & Cuda handling;
+## do we ever do seq?
+##
+HAS_MPI = OFF
+MODE==mpi HAS_MPI = ON
+HAS_CUDA==ON MODULES += cuda
+
+##
+## Hdf5 handling
+##
 MODE==seq MODULES += hdf5
 MODE==seq HDF5 = ${TACC_HDF5_DIR}
 MODE==seq HDF5ROOT = ${TACC_HDF5_DIR}
@@ -12,16 +23,13 @@ MODE==mpi MODULES += phdf5
 MODE==mpi HDF5 = ${TACC_PHDF5_DIR}
 MODE==mpi HDF5ROOT = ${TACC_PHDF5_DIR}
 
-MODULES += adios2
-MODULE==seq MODULES += cuda
+##
+## Adios2 & Kokkos have seq & cuda modules
+##
+MODULES += adios2/${ADIOS2_MODULE}
 
-#MODULES += kokkos/*.*.*cuda 
 HAS_KOKKOS=OFF
 KOKKOS_HAS_CUDA=OFF
-
-HAS_MPI = OFF
-MODE==mpi HAS_MPI = ON
-
 HAS_KOKKOS==ON MODULES += kokkos/${KOKKOS_MODULE}
 
 SYSTEM==frontera  COMPUTE = TURING75
