@@ -9,7 +9,7 @@ ABOUT = Widely-used documentation generator tool in software development.
 CATEGORY = utility, programming
 PACKAGEVERSION = 1.17.0 
 PACKAGEVERSIONDOWNLOAD = 1_17_0
-# 1.18.0
+note 1.19.0
 URL = https://github.com/doxygen/doxygen
 DOWNLOADURL = https://github.com/doxygen/doxygen/archive/refs/tags/Release_${PACKAGEVERSIONDOWNLOAD}.tar.gz
 MODE = core
