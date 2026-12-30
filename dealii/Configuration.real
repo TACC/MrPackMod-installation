@@ -25,7 +25,7 @@ MODULES += phdf5/1.14
 DEPENDSONCURRENT = phdf5
 
 # optional packages
-HAS_P4EST = OFF
+HAS_P4EST = ON
 HAS_P4EST==ON MODULES += p4est
 HAS_P4EST==ON DEPENDSON += p4est
 

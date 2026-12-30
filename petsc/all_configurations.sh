@@ -2,10 +2,11 @@
 
 function usage () {
     echo "Usage: $1 [ -h ] [ -j 123 ] [ -l : list only ] [ -t : trace ]"
-    echo "    [ -f : skip fortran ] [ --small : no external ]"
+    echo "    [ -f : skip fortran ] [ -c : do cuda ] [ --small : no external ]"
 }
 
 export petscversion=$( mpm.py version )
+cudachoices=OFF
 fortran=ON
 jcount=6
 dolist=
@@ -14,6 +15,8 @@ traceflag=
 while [ $# -gt 0 ] ; do
     if [ $1 = "-h" ] ; then
 	usage && exit
+    elif [ "$1" = "-c" ] ; then
+	cudachoices="ON OFF" && shift
     elif [ "$1" = "-f" ] ; then
 	fortran=OFF && shift
     elif [ "$1" = "-j" ] ; then
@@ -43,7 +46,7 @@ function setversions () {
     luaversion=${petscversion}$( if [ ! -z "${ext}" ] ; then echo "%-" ; fi )${ext}
 }
 
-for cuda in ON OFF ; do
+for cuda in ${cudachoices} ; do
     if [ "${cuda}" = "ON" ] ; then
 	hasfortran=OFF
     else

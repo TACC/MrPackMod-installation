@@ -12,11 +12,11 @@ libcurl
 mpfr
 
 # C++ libraries
-boost # fails with nvidia
+boost
 cxxopts
 fmtlib
 catch2
-eigen # needs boost, so fails with nvidia
+eigen
 
 # I/O
 hdf5

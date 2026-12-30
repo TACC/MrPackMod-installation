@@ -22,7 +22,7 @@ include Configuration.basic
 MODULES = adios2
 NONMODULES = cuda
 
-# these two need to be opposite
+# It's safe to turn this off, since blas is not in any critical routines.
 OPTIMIZEDBLAS= ON
 ## does not exist? NATIVEBLAS = ON
 

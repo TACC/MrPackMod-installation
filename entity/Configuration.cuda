@@ -20,9 +20,10 @@ GITREPO = https://github.com/entity-toolkit/entity.git
 MODE = mpi
 
 BUILDSYSTEM = cmake
-MODULES = cuda 
+
 HAS_CUDA = ON
 HAS_KOKKOS = ON
+ADIOS2_MODULE = 2.12.1-cuda
 KOKKOS_MODULE = 5.3.0-cuda
 
 INSTALLVARIANT = cuda
