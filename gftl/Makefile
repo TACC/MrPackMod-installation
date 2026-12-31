@@ -11,7 +11,7 @@ PACKAGE = gftl
 URL = https://github.com/Goddard-Fortran-Ecosystem/gFTL
 PACKAGEVERSION = 1.12.0
 PACKAGEVERSION_MAJORMINOR = 1.12
-note 1.19.1 out
+note 1.19.2 out
 
 MODE = seq
 MODULES = 
